@@ -1,0 +1,30 @@
+world:
+  world_height: 10
+  world_width: 10
+  step_time: 0.1
+  world_map: 
+  xy_resolution: 0.1
+  yaw_resolution: 5
+
+robots:
+  number: 4
+  radius: 0.3
+  shape: circle
+  # diff-drive robot
+  class: mobile_robot
+  kinematics: diff
+  # initial states: x, y, theta
+  state_list: 
+    - [1, 1, 0]
+    - [1, 9, 0]
+    - [9, 1, 3.14]
+    - [9, 9, 3.14]
+  goal_list:
+    - [5, 5, 0]
+    - [5, 5, 0]
+    - [5, 5, 0]
+    - [5, 5, 0]
+
+# We will treat the last robot (id 3) as the PREY for simplicity in YAML,
+# but logically handle it as Prey in Python.
+# Or better, use 'cars' or a separate list if supported, but 'robots' is safest.
